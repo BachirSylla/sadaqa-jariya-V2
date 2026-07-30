@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-[#f6f8f6] text-slate-800 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  html.dark body {
+    @apply bg-[#0a1410] text-slate-100;
+  }
+  ::selection {
+    @apply bg-gold-200 text-primary-900;
+  }
+  /* Scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(11, 93, 59, 0.3) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-primary-600/25;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-600/40;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/70 bg-white shadow-card transition-colors;
+  }
+  .dark .card {
+    @apply border-white/5 bg-[#101c16];
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition
+      placeholder:text-slate-400 focus:border-primary-600 focus:ring-4 focus:ring-primary-600/10;
+  }
+  .dark .input-field {
+    @apply border-white/10 bg-[#0d1712] text-slate-100 placeholder:text-slate-500 focus:border-primary-400 focus:ring-primary-400/10;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-600;
+  }
+  .dark .label {
+    @apply text-slate-300;
+  }
+  /* Motif géométrique islamique subtil pour les en-têtes */
+  .pattern-islamic {
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0l6 6-6 6-6-6zM0 20l6-6 6 6-6 6zm40 0l-6-6-6 6 6 6zM20 40l6-6-6-6-6 6z' fill='%23ffffff' fill-opacity='0.06'/%3E%3C/svg%3E");
+  }
+}
