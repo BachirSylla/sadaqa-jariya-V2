@@ -157,10 +157,9 @@ export default function Contributions() {
     exportPDF({
       title: 'Liste des cotisations',
       subtitle: `Période : ${formatMonthLabel(monthKeyToDate(startMonth))} – ${formatMonthLabel(monthKeyToDate(endMonth))}`,
-      head: ['Identifiant', 'Nom', 'Montant', 'Moyen', 'Mois', 'Date'],
+      head: ['Identifiant', 'Montant', 'Moyen', 'Mois', 'Date'],
       body: filtered.map((c) => [
         c.members?.member_id ?? '—',
-        c.members?.name ?? '—',
         formatFCFA(c.amount),
         paymentMethodLabel(c.payment_method),
         formatMonthLabel(c.month),
