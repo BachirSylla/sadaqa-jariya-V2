@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import type { Contribution, Donation, Member } from '../lib/types';
+import { canonicalRegion } from '../lib/types';
 import { formatFCFA, formatFCFACompact, formatDate, formatMonthShort, sameMonth, initials } from '../lib/format';
 import { StatCard } from '../components/ui/StatCard';
 import { Badge } from '../components/ui/Misc';
@@ -115,7 +116,10 @@ export default function Dashboard() {
 
   const donationsByRegion = useMemo(() => {
     const map = new Map<string, number>();
-    donations.forEach((d) => map.set(d.region || '—', (map.get(d.region || '—') ?? 0) + Number(d.cost)));
+    donations.forEach((d) => {
+      const region = canonicalRegion(d.region);
+      map.set(region, (map.get(region) ?? 0) + Number(d.cost));
+    });
     return [...map.entries()].map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value).slice(0, 6);
   }, [donations]);
 

@@ -58,7 +58,7 @@ export default function Contributions() {
       .select('id, amount, month, payment_date, payment_method, member_id, members(member_id, name, phone)')
       .gte('month', monthKeyToDate(startMonth).toISOString())
       .lte('month', monthKeyToEndDate(endMonth).toISOString())
-      .order('month', { ascending: false })
+      .order('created_at', { ascending: false, nullsFirst: false })
       .order('payment_date', { ascending: false });
     if (error) {
       toast.error('Erreur lors du chargement des cotisations.');

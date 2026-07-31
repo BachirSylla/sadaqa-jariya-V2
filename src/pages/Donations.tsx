@@ -55,6 +55,7 @@ export default function Donations() {
       .select('*')
       .gte('month', monthKeyToDate(startMonth).toISOString())
       .lte('month', monthKeyToEndDate(endMonth).toISOString())
+      .order('created_at', { ascending: false, nullsFirst: false })
       .order('month', { ascending: false });
     if (error) {
       toast.error('Erreur lors du chargement des dons.');

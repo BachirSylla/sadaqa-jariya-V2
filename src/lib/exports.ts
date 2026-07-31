@@ -10,6 +10,14 @@ interface PdfOptions {
 const GREEN: [number, number, number] = [11, 93, 59];
 const GOLD: [number, number, number] = [201, 162, 39];
 
+/**
+ * Remplace les espaces insécables (U+202F fine, U+00A0) par une espace normale :
+ * les polices standard de jsPDF ne les rendent pas et cassent l'affichage des montants.
+ */
+function pdfSafe(value: string | number): string {
+  return String(value).replace(/[\u202F\u00A0]/g, ' ');
+}
+
 /** Génère et télécharge un PDF stylé (couleurs Sadaqa Jariya). Les libs sont chargées à la demande. */
 export async function exportPDF({ title, subtitle, head, body, footerLabel, fileName }: PdfOptions) {
   const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
@@ -44,8 +52,8 @@ export async function exportPDF({ title, subtitle, head, body, footerLabel, file
 
   autoTable(doc, {
     startY: y + 4,
-    head: [head],
-    body,
+    head: [head.map(pdfSafe)],
+    body: body.map((row) => row.map(pdfSafe)),
     theme: 'grid',
     headStyles: { fillColor: GREEN, textColor: 255, fontSize: 10, halign: 'left' },
     bodyStyles: { fontSize: 9.5, textColor: [40, 40, 40] },
@@ -55,12 +63,14 @@ export async function exportPDF({ title, subtitle, head, body, footerLabel, file
 
   if (footerLabel) {
     const finalY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY || y;
-    doc.setFillColor(...GREEN);
-    doc.roundedRect(14, finalY + 8, 80, 11, 2, 2, 'F');
-    doc.setTextColor(255, 255, 255);
+    const label = pdfSafe(footerLabel);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.text(footerLabel, 18, finalY + 15);
+    const width = doc.getTextWidth(label) + 10;
+    doc.setFillColor(...GREEN);
+    doc.roundedRect(14, finalY + 8, width, 11, 2, 2, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.text(label, 18, finalY + 15);
   }
 
   doc.save(fileName);

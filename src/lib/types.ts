@@ -64,6 +64,28 @@ export const REGIONS = [
   { code: 'ZG', label: 'Ziguinchor' },
 ] as const;
 
+/** Clé de comparaison : sans accents, sans casse, sans tirets ni espaces. */
+function normalizeKey(str: string): string {
+  return str
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+}
+
+/**
+ * Ramène une région saisie librement (« KAOLACK », « saint louis »…) à son libellé
+ * officiel, pour éviter les doublons dans les regroupements.
+ */
+export function canonicalRegion(raw: string | null | undefined): string {
+  if (!raw || !raw.trim()) return '—';
+  const key = normalizeKey(raw);
+  const match = REGIONS.find((r) => normalizeKey(r.label) === key);
+  if (match) return match.label;
+  const s = raw.trim();
+  return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+}
+
 export function paymentMethodLabel(value: string | null | undefined): string {
   if (!value) return '—';
   return PAYMENT_METHODS.find((m) => m.value === value)?.label ?? value;

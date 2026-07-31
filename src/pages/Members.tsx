@@ -48,7 +48,11 @@ export default function Members() {
 
   async function fetchMembers() {
     setLoading(true);
-    const { data, error } = await supabase.from('members').select('*').order('member_id');
+    const { data, error } = await supabase
+      .from('members')
+      .select('*')
+      .order('created_at', { ascending: false, nullsFirst: false })
+      .order('joined_at', { ascending: false });
     if (error) {
       toast.error('Erreur lors du chargement des membres.');
     } else {
